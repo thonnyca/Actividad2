@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  hadoop-single:
+    build: .
+    container_name: actividad2-hadoop
+    hostname: hadoop-single
+    tty: true
+    stdin_open: true
+    ports:
+      - "50070:50070"   # HDFS NameNode UI (2.7.x)
+      - "8088:8088"     # YARN ResourceManager UI
+      - "8042:8042"     # NodeManager UI
+    volumes:
+      - ./scripts:/opt/actividad2/scripts
+      - ./data:/opt/actividad2/data
+      - ./helpers:/opt/actividad2/helpers
+      - ./results:/opt/actividad2/results
